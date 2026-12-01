@@ -1,14 +1,19 @@
-import { APTITUDES } from '@/lib/portfolio'
+'use client'
+
+import { APTITUDE_IDS } from '@/lib/portfolio'
+import { useI18n } from '@/lib/i18n'
 import styles from '@/styles/portfolio.module.css'
 import AboutPhoto from './AboutPhoto'
 import Section from './Section'
 
 export default function About() {
+  const { t } = useI18n()
+
   return (
     <Section id="sobre-mi">
       <div className="container">
-        <p className={styles.sectionLabel}>// 01</p>
-        <h2 className={styles.sectionTitle}>Sobre mí</h2>
+        <p className={styles.sectionLabel}>{t.about.label}</p>
+        <h2 className={styles.sectionTitle}>{t.about.title}</h2>
         <div className={styles.aboutGrid}>
           <div className={styles.glassPanel}>
             <div className={styles.terminalDots} aria-hidden="true">
@@ -17,29 +22,23 @@ export default function About() {
               <span className={styles.terminalDotGreen} />
             </div>
             <div className={styles.aboutText}>
-              <p>
-                Soy una persona proactiva, excelente compañero de equipo y me gusta el orden.
-                Tengo experiencia en el testeo de aplicaciones y tecnologías como Python, C#, SQL, Git y Docker.
-              </p>
-              <p>
-                Disfruto mucho aprender cosas nuevas referentes a la tecnología y me gusta compartir
-                mis experiencias y conocimientos. También me encanta el open-source, por lo que sé usar Linux.
-              </p>
+              <p>{t.about.p1}</p>
+              <p>{t.about.p2}</p>
             </div>
           </div>
 
           <div className={styles.aboutSide}>
             <AboutPhoto />
             <div className={styles.aptitudesBlock}>
-              <p className={styles.aptitudesLabel}>Aptitudes</p>
+              <p className={styles.aptitudesLabel}>{t.about.aptitudes}</p>
               <div className={styles.aptitudesList}>
-                {APTITUDES.map((a, i) => (
+                {APTITUDE_IDS.map((id, i) => (
                   <span
-                    key={a}
+                    key={id}
                     className={styles.aptitud}
                     style={{ animationDelay: `${i * 0.07}s` }}
                   >
-                    {a}
+                    {t.about.aptitudeItems[id]}
                   </span>
                 ))}
               </div>

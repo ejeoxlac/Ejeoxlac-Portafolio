@@ -1,5 +1,6 @@
 'use client'
 
+import { useI18n } from '@/lib/i18n'
 import { Moon, Sun } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState, type MouseEvent } from 'react'
@@ -19,6 +20,7 @@ function applyTheme(theme: Theme) {
 }
 
 export default function ThemeToggle() {
+  const { t } = useI18n()
   const prefersReducedMotion = useReducedMotion()
   const [theme, setTheme] = useState<Theme>('dark')
   const [ready, setReady] = useState(false)
@@ -90,8 +92,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       className={styles.themeToggle}
-      aria-label={next === 'light' ? 'Activar modo claro' : 'Activar modo oscuro'}
-      title={next === 'light' ? 'Modo claro' : 'Modo oscuro'}
+      aria-label={next === 'light' ? t.theme.toLight : t.theme.toDark}
+      title={next === 'light' ? t.theme.light : t.theme.dark}
       onClick={handleToggle}
     >
       <AnimatePresence mode="wait" initial={false}>

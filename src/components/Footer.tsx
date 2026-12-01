@@ -1,4 +1,7 @@
+'use client'
+
 import { BrandLogo } from '@/components/icons/brand-icons'
+import { useI18n } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 
@@ -12,6 +15,8 @@ const FOOTER_SOCIAL = [
 ] as const
 
 export default function Footer() {
+  const { t } = useI18n()
+
   return (
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
@@ -20,8 +25,7 @@ export default function Footer() {
           Ejeoxlac
         </span>
         <p className={styles.footerText}>
-          © {new Date().getFullYear()} Bill Anthony Niño Riera. Todos los
-          derechos reservados.
+          © {new Date().getFullYear()} Bill Anthony Niño Riera. {t.footer.rights}
         </p>
         <div className={styles.footerLinks}>
           {FOOTER_SOCIAL.map(({ href, label }) => (

@@ -2,13 +2,16 @@
 
 import { NAV_ITEMS } from '@/lib/portfolio'
 import { BrandLogo } from '@/components/icons/brand-icons'
+import LanguageSwitch from '@/components/LanguageSwitch'
 import ThemeToggle from '@/components/ThemeToggle'
+import { useI18n } from '@/lib/i18n'
 import { Menu, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import styles from '@/styles/portfolio.module.css'
 
 const NAV_HEIGHT = 80
+const DESKTOP_NAV_QUERY = '(min-width: 1024px)'
 
 const linkContainerVariants = {
   hidden: {},
@@ -37,6 +40,7 @@ function scrollToSection(id: string) {
 }
 
 export default function Nav() {
+  const { t } = useI18n()
   const prefersReducedMotion = useReducedMotion()
   const [activeNav, setActiveNav] = useState('inicio')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -94,7 +98,7 @@ export default function Nav() {
   }, [menuOpen])
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 768px)')
+    const mediaQuery = window.matchMedia(DESKTOP_NAV_QUERY)
 
     const closeOnDesktop = () => {
       if (mediaQuery.matches) setMenuOpen(false)
@@ -111,7 +115,7 @@ export default function Nav() {
   }
 
   return (
-    <nav className={styles.nav} aria-label="Principal">
+    <nav className={styles.nav} aria-label={t.nav.aria}>
       <div className={styles.navInner}>
         <button
           type="button"
@@ -135,24 +139,19 @@ export default function Nav() {
                 handleNavClick(item.id)
               }}
             >
-              {item.label}
+              {t.nav.items[item.id]}
             </a>
           ))}
         </div>
 
         <div className={styles.navActions}>
-          <span
-            className={`${styles.navResume} ${styles.navResumeSoon}`}
-            aria-label="Currículum — Próximamente"
-          >
-            Currículum
-          </span>
+          <LanguageSwitch />
           <ThemeToggle />
           <button
             type="button"
             className={styles.navMenuBtn}
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setMenuOpen((open) => !open)}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -191,7 +190,7 @@ export default function Nav() {
               type="button"
               key="nav-mobile-backdrop"
               className={styles.navMobileBackdrop}
-              aria-label="Cerrar menú"
+              aria-label={t.nav.closeMenu}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -226,17 +225,16 @@ export default function Nav() {
                       handleNavClick(item.id)
                     }}
                   >
-                    {item.label}
+                    {t.nav.items[item.id]}
                   </motion.a>
                 ))}
-                <motion.span
-                  className={`${styles.navMobileResume} ${styles.navResumeSoon}`}
-                  aria-label="Currículum — Próximamente"
-                  variants={linkVariants}
-                >
-                  Currículum
-                </motion.span>
               </motion.div>
+              <span
+                className={`${styles.navMobileResume} ${styles.navResumeSoon}`}
+                aria-label={t.nav.resumeSoon}
+              >
+                {t.nav.resume}
+              </span>
             </motion.div>
           </>
         )}

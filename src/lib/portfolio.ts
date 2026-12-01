@@ -3,18 +3,20 @@ const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 /** Foto de perfil (PNG sin fondo, alta resolución). */
 export const PROFILE_IMAGE = `${assetBase}/images/bill-profile.png`
 
+export type SkillLevel = 'high' | 'medium' | 'basic'
+
 export const SKILLS = [
-  { name: 'Git', level: 'Alto', pct: 90 },
-  { name: 'Instalación de Software', level: 'Alto', pct: 90 },
-  { name: 'Mantenimiento de Equipos', level: 'Alto', pct: 90 },
-  { name: 'Habilidades Organizativas', level: 'Alto', pct: 85 },
-  { name: 'Python', level: 'Medio', pct: 65 },
-  { name: 'SQL', level: 'Medio', pct: 65 },
-  { name: 'Docker', level: 'Medio', pct: 60 },
-  { name: 'Proxmox', level: 'Medio', pct: 60 },
-  { name: 'Microsoft Office', level: 'Medio', pct: 60 },
-  { name: 'Atención al Cliente', level: 'Medio', pct: 55 },
-  { name: 'C#', level: 'Básico', pct: 35 },
+  { id: 'git', level: 'high' as const, pct: 90 },
+  { id: 'softwareInstall', level: 'high' as const, pct: 90 },
+  { id: 'equipmentMaintenance', level: 'high' as const, pct: 90 },
+  { id: 'organizational', level: 'high' as const, pct: 85 },
+  { id: 'python', level: 'medium' as const, pct: 65 },
+  { id: 'sql', level: 'medium' as const, pct: 65 },
+  { id: 'docker', level: 'medium' as const, pct: 60 },
+  { id: 'proxmox', level: 'medium' as const, pct: 60 },
+  { id: 'office', level: 'medium' as const, pct: 60 },
+  { id: 'customerService', level: 'medium' as const, pct: 55 },
+  { id: 'csharp', level: 'basic' as const, pct: 35 },
 ]
 
 export type TechCategory =
@@ -205,16 +207,24 @@ const TECH_ITEMS: Technology[] = [
 export const TECH_STACK: Technology[] = TECH_ITEMS
 
 export const TECH_STACK_GROUPS = [
-  { title: 'Lenguajes de programación', categories: ['language'] },
-  { title: 'Desarrollo web', categories: ['web'] },
-  { title: 'Bibliotecas', categories: ['library'] },
-  { title: 'Frameworks', categories: ['framework'] },
-  { title: 'Bases de datos', categories: ['database'] },
-  { title: 'Diseño y modelado 3D', categories: ['design'] },
-  { title: 'Herramientas y DevOps', categories: ['tool'] },
-  { title: 'Sistemas operativos', categories: ['os'] },
+  { id: 'languages', categories: ['language'] },
+  { id: 'web', categories: ['web'] },
+  { id: 'libraries', categories: ['library'] },
+  { id: 'frameworks', categories: ['framework'] },
+  { id: 'databases', categories: ['database'] },
+  { id: 'design', categories: ['design'] },
+  { id: 'tools', categories: ['tool'] },
+  { id: 'os', categories: ['os'] },
 ].map((group) => ({
-  title: group.title,
+  id: group.id as
+    | 'languages'
+    | 'web'
+    | 'libraries'
+    | 'frameworks'
+    | 'databases'
+    | 'design'
+    | 'tools'
+    | 'os',
   items: TECH_ITEMS.filter((t) =>
     (group.categories as TechCategory[]).includes(t.category),
   ),
@@ -460,65 +470,40 @@ export const CONTRIBUTIONS: Contribution[] = [
   },
 ]
 
-export const APTITUDES = [
-  'Aprendiz rápido',
-  'Metódico',
-  'Diligente',
-  'Autodidacta',
-  'Trabajo bajo presión',
-  'Responsable',
-  'Resiliente',
-  'Buen trabajo en equipo',
-]
+export const APTITUDE_IDS = [
+  'fastLearner',
+  'methodical',
+  'diligent',
+  'selfTaught',
+  'underPressure',
+  'responsible',
+  'resilient',
+  'teamwork',
+] as const
 
 export const EDUCATION = [
-  { period: '2022 – 2024', title: 'Ing. en Informática', org: 'UNERMB' },
-  { period: '2020 – 2022', title: 'T.S.U en Informática', org: 'UNERMB' },
+  { id: 'ing' as const, period: '2022 – 2024', org: 'UNERMB' },
+  { id: 'tsu' as const, period: '2020 – 2022', org: 'UNERMB' },
   {
+    id: 'highschool' as const,
     period: '2015 – 2020',
-    title: 'Bachiller',
     org: 'U.E.N Julia Añez Gabaldón / U.E.P Santa Marta',
   },
 ]
 
-export type ExperienceEntry = {
-  period: string
-  title: string
-  org: string
-  bullets: string[]
-}
-
-export const EXPERIENCE: ExperienceEntry[] = [
-  {
-    period: 'Ene. 2026 – Actualidad',
-    title: 'Ingeniero informático',
-    org: 'Universidad Politécnica Territorial del Zulia',
-    bullets: [
-      'Soporte técnico y mantenimiento de equipos y sistemas informáticos institucionales.',
-      'Desarrollo de aplicaciones.',
-      'Apoyo a la infraestructura tecnológica de la universidad.',
-    ],
-  },
-  {
-    period: 'Jul. 2023 – Ago. 2026',
-    title: 'Operador técnico y asistente informático',
-    org: 'Alcaldía de Cabimas, Zulia',
-    bullets: [
-      'Asistencia, reparación y mantenimiento técnico de equipos de cómputo.',
-      'Creación de oficios, papeleo y control de órdenes de trabajo.',
-      'Colaboración con el sistema administrativo.',
-    ],
-  },
-]
+export const EXPERIENCE = [
+  { id: 'uptz' as const },
+  { id: 'cabimas' as const },
+] as const
 
 export const NAV_ITEMS = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'experiencia', label: 'Experiencia' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'contribuciones', label: 'Contribuciones' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contacto', label: 'Contacto' },
+  { id: 'inicio' },
+  { id: 'sobre-mi' },
+  { id: 'experiencia' },
+  { id: 'proyectos' },
+  { id: 'contribuciones' },
+  { id: 'skills' },
+  { id: 'contacto' },
 ] as const
 
 export const NAV_LINKS = NAV_ITEMS.map((item) => item.id)

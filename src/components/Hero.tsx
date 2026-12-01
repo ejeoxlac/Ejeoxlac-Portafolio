@@ -1,22 +1,25 @@
 'use client'
 
 import { TechnologyMarquee } from '@/components/ui/technology-marquee'
+import { useI18n } from '@/lib/i18n'
 import { TECHNOLOGIES } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 import TypeWriter from './TypeWriter'
 
 export default function Hero() {
+  const { t } = useI18n()
+
   return (
     <section id="inicio" className={styles.hero}>
       <div className={styles.heroContent}>
         <div className={`container ${styles.heroInner}`}>
           <div className={`${styles.heroBadge} animate-fade-up delay-1`}>
             <span className={styles.statusDot} />
-            Disponible para trabajar
+            {t.hero.available}
             <span className={styles.heroBadgeSep} aria-hidden="true">
               ·
             </span>
-            Remoto e híbrido
+            {t.hero.remote}
           </div>
 
           <h1 className={`${styles.heroName} animate-fade-up delay-2`}>
@@ -26,11 +29,11 @@ export default function Hero() {
           </h1>
 
           <p className={`${styles.heroTitle} animate-fade-up delay-5`}>
-            Ingeniero en Informática
+            {t.hero.title}
           </p>
 
           <p className={`${styles.heroSub} animate-fade-up delay-6`}>
-            Cabimas, Zulia — Venezuela
+            {t.hero.location}
           </p>
 
           <div className={`${styles.heroTechMarquee} animate-fade-up delay-7`}>
@@ -42,7 +45,7 @@ export default function Hero() {
 
           <div className={`${styles.heroCta} animate-fade-up delay-8`}>
             <div className={styles.scrollGroup}>
-              <span className={styles.scrollLabel}>SCROLL</span>
+              <span className={styles.scrollLabel}>{t.hero.scroll}</span>
               <div className={styles.scrollBar}>
                 <div className={styles.scrollBarInner} />
               </div>
@@ -60,7 +63,7 @@ export default function Hero() {
                 window.scrollTo({ top, behavior: 'smooth' })
               }}
             >
-              VER PROYECTOS
+              {t.hero.seeProjects}
             </a>
           </div>
         </div>

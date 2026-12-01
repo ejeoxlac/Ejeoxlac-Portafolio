@@ -1,6 +1,7 @@
 'use client'
 
 import type { Project, ProjectCategory } from '@/lib/portfolio'
+import { useI18n } from '@/lib/i18n'
 import {
   ArrowRight,
   Boxes,
@@ -45,12 +46,7 @@ const PREVIEW_LERP = 0.13
 
 type ProjectFilter = 'all' | ProjectCategory
 
-const PROJECT_FILTERS: { id: ProjectFilter; label: string }[] = [
-  { id: 'all', label: 'Todos' },
-  { id: 'web', label: 'Webs' },
-  { id: 'app', label: 'Aplicaciones' },
-  { id: 'resource', label: 'Recurso' },
-]
+const PROJECT_FILTERS: ProjectFilter[] = ['all', 'web', 'app', 'resource']
 
 const projectCardMotion = {
   hidden: { opacity: 0, y: 28, scale: 0.97 },
@@ -88,6 +84,12 @@ function ProjectCard({
   isExpanded: boolean
   onToggleExpand: () => void
 }) {
+  const { t } = useI18n()
+  const copy = t.projects.items[project.id]
+  const description = copy?.desc ?? project.desc
+  const full = copy?.full ?? project.full
+  const role = copy?.role ?? project.role
+  const tag = copy?.tag ?? project.tag
   const Icon = PROJECT_ICONS[project.name] ?? Boxes
   const isFeatured = project.id === FEATURED_PROJECT_ID
   const isPublic = project.repoStatus === 'public' && project.repoUrl
@@ -204,15 +206,15 @@ function ProjectCard({
               aria-hidden="true"
             />
             <div className={styles.projectCardMeta}>
-              <span className={styles.projectCardTag}>{project.tag}</span>
+              <span className={styles.projectCardTag}>{tag}</span>
               <span className={styles.projectCardYear}>{project.year}</span>
             </div>
           </div>
 
           <h3 className={styles.projectCardName}>{project.name}</h3>
           <p className={styles.projectCardDesc}>
-            {isExpanded ? project.desc : project.desc.slice(0, 140)}
-            {!isExpanded && project.desc.length > 140 ? '…' : ''}
+            {isExpanded ? description : description.slice(0, 140)}
+            {!isExpanded && description.length > 140 ? '…' : ''}
           </p>
 
           {isExpanded && (
@@ -220,15 +222,15 @@ function ProjectCard({
               <div className={styles.projectCardDetailImage}>
                 <SmoothImage
                   src={project.image}
-                  alt={`Vista previa de ${project.name}`}
+                  alt={`${t.projects.previewAlt} ${project.name}`}
                   loading="lazy"
                   decoding="async"
                 />
                 <div className={styles.projectCardDetailImageOverlay} />
               </div>
-              <p className={styles.projectCardFull}>{project.full}</p>
+              <p className={styles.projectCardFull}>{full}</p>
               <p className={styles.projectCardRole}>
-                <span>Rol:</span> {project.role}
+                <span>{t.projects.role}:</span> {role}
               </p>
             </div>
           )}
@@ -254,7 +256,7 @@ function ProjectCard({
             <div className={styles.projectCardPreviewInner}>
               <SmoothImage
                 src={project.image}
-                alt={`Vista previa de ${project.name}`}
+                alt={`${t.projects.previewAlt} ${project.name}`}
                 className={styles.projectCardPreviewImage}
                 loading="lazy"
                 decoding="async"
@@ -273,7 +275,7 @@ function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver sitio
+            {t.projects.viewSite}
             <ExternalLink size={16} aria-hidden="true" />
           </a>
         )}
@@ -285,7 +287,7 @@ function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver repositorio
+            {t.projects.viewRepo}
             <ArrowRight size={16} aria-hidden="true" />
           </a>
         )}
@@ -298,7 +300,7 @@ function ProjectCard({
             aria-expanded={isExpanded}
           >
             <Lock size={14} aria-hidden="true" />
-            {isExpanded ? 'Ocultar detalles' : 'Ver detalles'}
+            {isExpanded ? t.projects.hideDetails : t.projects.viewDetails}
             <ChevronDown
               size={16}
               className={
@@ -314,6 +316,7 @@ function ProjectCard({
 }
 
 export default function ProjectsGrid({ projects }: { projects: Project[] }) {
+  const { t } = useI18n()
   const prefersReducedMotion = useReducedMotion()
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all')
@@ -349,21 +352,21 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
         <div
           className={styles.projectsFilters}
           role="tablist"
-          aria-label="Filtrar proyectos"
+          aria-label={t.projects.filtersAria}
         >
           {PROJECT_FILTERS.map((filter) => {
-            const isActive = activeFilter === filter.id
+            const isActive = activeFilter === filter
 
             return (
               <button
-                key={filter.id}
+                key={filter}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
                 className={`${styles.projectsFilterBtn} ${
                   isActive ? styles.projectsFilterBtnActive : ''
                 }`}
-                onClick={() => handleFilterChange(filter.id)}
+                onClick={() => handleFilterChange(filter)}
               >
                 {isActive && (
                   <motion.span
@@ -374,7 +377,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
                   />
                 )}
                 <span className={styles.projectsFilterBtnLabel}>
-                  {filter.label}
+                  {t.projects.filters[filter]}
                 </span>
               </button>
             )

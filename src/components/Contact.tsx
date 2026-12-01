@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import {
   BeaconsIcon,
@@ -5,6 +7,7 @@ import {
   GlobeIcon,
   LinkedinIcon,
 } from '@/components/icons/brand-icons'
+import { useI18n } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 import Section from './Section'
@@ -12,57 +15,53 @@ import Section from './Section'
 const CONTACT_PRIMARY = {
   href: 'https://beacons.ai/ejeoxlac',
   label: 'Beacons',
-  description: 'Todos mis links y contacto',
 }
 
 const CONTACT_LINKS = [
   {
     href: SITE_URL,
     label: 'Web',
-    ariaLabel: 'Sitio web principal ejeoxlac.com',
+    ariaKey: 'webAria' as const,
     Icon: GlobeIcon,
   },
   {
     href: 'https://www.linkedin.com/in/ejeoxlac/',
     label: 'LinkedIn',
-    ariaLabel: 'LinkedIn de Bill Anthony',
+    ariaKey: 'linkedinAria' as const,
     Icon: LinkedinIcon,
   },
   {
     href: 'https://github.com/ejeoxlac',
     label: 'GitHub',
-    ariaLabel: 'GitHub de Bill Anthony',
+    ariaKey: 'githubAria' as const,
     Icon: GithubIcon,
   },
 ] as const
 
 export default function Contact() {
+  const { t } = useI18n()
+
   return (
     <Section id="contacto">
       <div className="container">
-        <p className={styles.sectionLabel}>// 06</p>
-        <h2 className={styles.sectionTitle}>Contacto</h2>
+        <p className={styles.sectionLabel}>{t.contact.label}</p>
+        <h2 className={styles.sectionTitle}>{t.contact.title}</h2>
 
         <div className={styles.contactGrid}>
           <div className={styles.contactIntro}>
-            <p className={styles.contactHeadline}>
-              ¿Tienes un proyecto o propuesta?
-            </p>
-            <p className={styles.contactSubtext}>
-              Me encantaría escucharte y ver cómo podemos colaborar para llevar
-              tus ideas al siguiente nivel técnico.
-            </p>
+            <p className={styles.contactHeadline}>{t.contact.headline}</p>
+            <p className={styles.contactSubtext}>{t.contact.subtext}</p>
           </div>
 
           <div className={styles.contactCards}>
-            {CONTACT_LINKS.map(({ href, label, ariaLabel, Icon }) => (
+            {CONTACT_LINKS.map(({ href, label, ariaKey, Icon }) => (
               <a
                 key={href}
                 href={href}
                 className={styles.contactCard}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={ariaLabel}
+                aria-label={t.contact[ariaKey]}
               >
                 <div className={styles.contactCardLeft}>
                   <Icon className={styles.contactCardIcon} size={22} />
@@ -82,7 +81,7 @@ export default function Contact() {
               className={styles.contactCardPrimary}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Beacons de Bill Anthony — todos mis links"
+              aria-label={t.contact.beaconsAria}
             >
               <div className={styles.contactCardLeft}>
                 <BeaconsIcon
