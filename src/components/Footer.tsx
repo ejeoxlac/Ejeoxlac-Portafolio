@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/icons/brand-icons'
 import { SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 
@@ -15,18 +16,12 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
         <span className={styles.footerBrand}>
-          <img
-            src="/brand/e-icono.svg"
-            alt=""
-            width={28}
-            height={28}
-            className={styles.footerLogo}
-          />
+          <BrandLogo size={28} className={styles.footerLogo} />
           Ejeoxlac
         </span>
         <p className={styles.footerText}>
-          © {new Date().getFullYear()} - Bill Anthony
-          Niño Riera — Ing. Informática
+          © {new Date().getFullYear()} Bill Anthony Niño Riera. Todos los
+          derechos reservados.
         </p>
         <div className={styles.footerLinks}>
           {FOOTER_SOCIAL.map(({ href, label }) => (

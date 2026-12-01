@@ -1,6 +1,8 @@
 'use client'
 
 import { NAV_ITEMS } from '@/lib/portfolio'
+import { BrandLogo } from '@/components/icons/brand-icons'
+import ThemeToggle from '@/components/ThemeToggle'
 import { Menu, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
@@ -116,16 +118,8 @@ export default function Nav() {
           className={styles.navLogoBtn}
           onClick={() => handleNavClick('inicio')}
         >
-          <img
-            src="/brand/e-icono.svg"
-            alt=""
-            width={36}
-            height={36}
-            className={styles.navLogoMark}
-          />
-          <span>
-            Ejeoxlac<span className={styles.navDot}>.</span>
-          </span>
+          <BrandLogo size={36} className={styles.navLogoMark} />
+          <span>Ejeoxlac</span>
         </button>
 
         <div className={styles.navLinks}>
@@ -153,6 +147,7 @@ export default function Nav() {
           >
             Currículum
           </span>
+          <ThemeToggle />
           <button
             type="button"
             className={styles.navMenuBtn}

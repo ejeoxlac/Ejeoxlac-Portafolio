@@ -13,6 +13,10 @@ export default function Hero() {
           <div className={`${styles.heroBadge} animate-fade-up delay-1`}>
             <span className={styles.statusDot} />
             Disponible para trabajar
+            <span className={styles.heroBadgeSep} aria-hidden="true">
+              ·
+            </span>
+            Remoto e híbrido
           </div>
 
           <h1 className={`${styles.heroName} animate-fade-up delay-2`}>
