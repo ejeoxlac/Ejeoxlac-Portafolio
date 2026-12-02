@@ -135,7 +135,7 @@ const TECH_ITEMS: Technology[] = [
   {
     name: 'Krita',
     category: 'design',
-    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/krita/krita-original.svg',
+    icon: 'https://cdn.simpleicons.org/krita/3BABFF',
   },
   {
     name: 'XAMPP',
