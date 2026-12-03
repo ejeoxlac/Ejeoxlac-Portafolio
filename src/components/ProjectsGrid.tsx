@@ -30,7 +30,7 @@ const PROJECT_ICONS: Record<string, LucideIcon> = {
   WorldGeoJSON: Earth,
   VenGeoJSON: Layers,
   'UPTZ Web': GraduationCap,
-  'GRAU-UPTZ': Boxes,
+  GRAU: Boxes,
   SIGUM: Truck,
   SCCSC: Users,
   PIRC: FileText,
@@ -216,6 +216,15 @@ function ProjectCard({
             {isExpanded ? description : description.slice(0, 140)}
             {!isExpanded && description.length > 140 ? '…' : ''}
           </p>
+
+          {project.team && (
+            <p className={styles.projectCardTeam}>
+              <Users size={13} aria-hidden="true" />
+              <span>
+                {t.projects.teamLabel} {project.team}
+              </span>
+            </p>
+          )}
 
           {isExpanded && (
             <div className={styles.projectCardDetails}>

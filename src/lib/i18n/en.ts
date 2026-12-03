@@ -94,6 +94,7 @@ export const en: Dictionary = {
       resource: 'Resource',
     },
     role: 'Role',
+    teamLabel: 'Team',
     viewSite: 'View site',
     viewRepo: 'View repository',
     viewDetails: 'View details',

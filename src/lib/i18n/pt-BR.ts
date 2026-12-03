@@ -94,6 +94,7 @@ export const ptBR: Dictionary = {
       resource: 'Recurso',
     },
     role: 'Função',
+    teamLabel: 'Equipe',
     viewSite: 'Ver site',
     viewRepo: 'Ver repositório',
     viewDetails: 'Ver detalhes',

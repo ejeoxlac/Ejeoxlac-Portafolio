@@ -100,6 +100,7 @@ export type Dictionary = {
       resource: string
     }
     role: string
+    teamLabel: string
     viewSite: string
     viewRepo: string
     viewDetails: string

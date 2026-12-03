@@ -253,6 +253,7 @@ export type Project = {
   image: string
   category: ProjectCategory
   repoStatus: 'public' | 'private'
+  team?: string
   repoUrl?: string
   liveUrl?: string
 }
@@ -337,7 +338,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '01',
-    name: 'GRAU-UPTZ',
+    name: 'GRAU',
     full: 'Sistema de Gestión de Procesos Académicos Universitarios',
     role: 'Desarrollador principal',
     desc: 'Sistema de gestión de procesos académicos universitarios: control de notas, planes de estudio, registro de estudiantes, matrícula automática, evaluación docente y reportes administrativos.',
@@ -355,9 +356,10 @@ export const PROJECTS: Project[] = [
     ],
     tag: 'En desarrollo activo',
     year: '2026',
-    image: projectPlaceholder('GRAU-UPTZ', '#1e293b', '#334155'),
+    image: projectPlaceholder('GRAU', '#1e293b', '#334155'),
     category: 'app',
     repoStatus: 'private',
+    team: 'UDs89',
   },
   {
     id: '02',
@@ -371,6 +373,7 @@ export const PROJECTS: Project[] = [
     image: projectPlaceholder('SIGUM', '#0f172a', '#1e3a5f'),
     category: 'app',
     repoStatus: 'private',
+    team: 'UDs89',
   },
   {
     id: '03',
@@ -394,6 +397,7 @@ export const PROJECTS: Project[] = [
     image: projectPlaceholder('SCCSC', '#14532d', '#1e3a5f'),
     category: 'app',
     repoStatus: 'private',
+    team: 'UDs89',
   },
   {
     id: '04',
