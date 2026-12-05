@@ -1732,6 +1732,7 @@
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .contactCardExternal {

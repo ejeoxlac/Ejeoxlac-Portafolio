@@ -217,6 +217,7 @@ export const ptBR: Dictionary = {
       'Adoraria te ouvir e ver como podemos colaborar para levar suas ideias ao próximo nível técnico.',
     beaconsDesc: 'Todos os meus links e contato',
     beaconsAria: 'Beacons de Bill Anthony — todos os meus links',
+    emailAria: 'Enviar e-mail para contact@ejeoxlac.com',
     webAria: 'Site principal ejeoxlac.com',
     linkedinAria: 'LinkedIn de Bill Anthony',
     githubAria: 'GitHub de Bill Anthony',

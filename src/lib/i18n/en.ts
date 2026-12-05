@@ -217,6 +217,7 @@ export const en: Dictionary = {
       'I would love to hear from you and see how we can collaborate to take your ideas to the next technical level.',
     beaconsDesc: 'All my links and contact',
     beaconsAria: 'Bill Anthony’s Beacons — all my links',
+    emailAria: 'Send email to contact@ejeoxlac.com',
     webAria: 'Main website ejeoxlac.com',
     linkedinAria: 'Bill Anthony’s LinkedIn',
     githubAria: 'Bill Anthony’s GitHub',

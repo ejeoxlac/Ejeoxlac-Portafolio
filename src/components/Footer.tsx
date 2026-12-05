@@ -2,10 +2,11 @@
 
 import { BrandLogo } from '@/components/icons/brand-icons'
 import { useI18n } from '@/lib/i18n'
-import { SITE_URL } from '@/lib/portfolio'
+import { CONTACT_EMAIL, SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 
 const FOOTER_SOCIAL = [
+  { href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
   { href: SITE_URL, label: 'Web' },
   { href: 'https://github.com/ejeoxlac', label: 'GitHub' },
   { href: 'https://www.linkedin.com/in/ejeoxlac/', label: 'LinkedIn' },
@@ -28,17 +29,21 @@ export default function Footer() {
           © {new Date().getFullYear()} Bill Anthony Niño Riera. {t.footer.rights}
         </p>
         <div className={styles.footerLinks}>
-          {FOOTER_SOCIAL.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              className={styles.footerLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {label}
-            </a>
-          ))}
+          {FOOTER_SOCIAL.map(({ href, label }) => {
+            const isMailto = href.startsWith('mailto:')
+            return (
+              <a
+                key={href}
+                href={href}
+                className={styles.footerLink}
+                {...(isMailto
+                  ? {}
+                  : { target: '_blank', rel: 'noopener noreferrer' })}
+              >
+                {label}
+              </a>
+            )
+          })}
         </div>
       </div>
     </footer>

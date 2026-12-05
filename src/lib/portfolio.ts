@@ -277,6 +277,7 @@ function projectPlaceholder(name: string, from: string, to: string): string {
 }
 
 export const SITE_URL = 'https://ejeoxlac.com'
+export const CONTACT_EMAIL = 'contact@ejeoxlac.com'
 
 export const PROJECTS: Project[] = [
   {

@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowRight, ExternalLink, Mail } from 'lucide-react'
 import {
   BeaconsIcon,
   GithubIcon,
@@ -8,7 +8,7 @@ import {
   LinkedinIcon,
 } from '@/components/icons/brand-icons'
 import { useI18n } from '@/lib/i18n'
-import { SITE_URL } from '@/lib/portfolio'
+import { CONTACT_EMAIL, SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 import Section from './Section'
 
@@ -19,22 +19,32 @@ const CONTACT_PRIMARY = {
 
 const CONTACT_LINKS = [
   {
+    href: `mailto:${CONTACT_EMAIL}`,
+    label: CONTACT_EMAIL,
+    ariaKey: 'emailAria' as const,
+    Icon: Mail,
+    external: false,
+  },
+  {
     href: SITE_URL,
     label: 'Web',
     ariaKey: 'webAria' as const,
     Icon: GlobeIcon,
+    external: true,
   },
   {
     href: 'https://www.linkedin.com/in/ejeoxlac/',
     label: 'LinkedIn',
     ariaKey: 'linkedinAria' as const,
     Icon: LinkedinIcon,
+    external: true,
   },
   {
     href: 'https://github.com/ejeoxlac',
     label: 'GitHub',
     ariaKey: 'githubAria' as const,
     Icon: GithubIcon,
+    external: true,
   },
 ] as const
 
@@ -54,25 +64,28 @@ export default function Contact() {
           </div>
 
           <div className={styles.contactCards}>
-            {CONTACT_LINKS.map(({ href, label, ariaKey, Icon }) => (
+            {CONTACT_LINKS.map(({ href, label, ariaKey, Icon, external }) => (
               <a
                 key={href}
                 href={href}
                 className={styles.contactCard}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
                 aria-label={t.contact[ariaKey]}
               >
                 <div className={styles.contactCardLeft}>
                   <Icon className={styles.contactCardIcon} size={22} />
                   <span className={styles.contactCardLabel}>{label}</span>
                 </div>
-                <ExternalLink
-                  className={styles.contactCardExternal}
-                  size={20}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
+                {external ? (
+                  <ExternalLink
+                    className={styles.contactCardExternal}
+                    size={20}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                ) : null}
               </a>
             ))}
 
