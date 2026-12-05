@@ -7,7 +7,7 @@ import styles from '@/styles/portfolio.module.css'
 
 const FOOTER_SOCIAL = [
   { href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
-  { href: SITE_URL, label: 'Web' },
+  { href: SITE_URL, labelKey: 'webLabel' as const },
   { href: 'https://github.com/ejeoxlac', label: 'GitHub' },
   { href: 'https://www.linkedin.com/in/ejeoxlac/', label: 'LinkedIn' },
   { href: 'https://x.com/ejeoxlac', label: 'X' },
@@ -29,18 +29,18 @@ export default function Footer() {
           © {new Date().getFullYear()} Bill Anthony Niño Riera. {t.footer.rights}
         </p>
         <div className={styles.footerLinks}>
-          {FOOTER_SOCIAL.map(({ href, label }) => {
-            const isMailto = href.startsWith('mailto:')
+          {FOOTER_SOCIAL.map((link) => {
+            const isMailto = link.href.startsWith('mailto:')
             return (
               <a
-                key={href}
-                href={href}
+                key={link.href}
+                href={link.href}
                 className={styles.footerLink}
                 {...(isMailto
                   ? {}
                   : { target: '_blank', rel: 'noopener noreferrer' })}
               >
-                {label}
+                {'labelKey' in link ? t.contact[link.labelKey] : link.label}
               </a>
             )
           })}

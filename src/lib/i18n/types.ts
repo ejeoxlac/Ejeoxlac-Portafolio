@@ -153,7 +153,10 @@ export type Dictionary = {
     subtext: string
     beaconsDesc: string
     beaconsAria: string
+    extraLabel: string
+    emailLabel: string
     emailAria: string
+    webLabel: string
     webAria: string
     linkedinAria: string
     githubAria: string
