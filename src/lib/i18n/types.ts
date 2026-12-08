@@ -163,5 +163,8 @@ export type Dictionary = {
   }
   footer: {
     rights: string
+    socialAria: string
+    xAria: string
+    instagramAria: string
   }
 }

@@ -1,18 +1,55 @@
 'use client'
 
-import { BrandLogo } from '@/components/icons/brand-icons'
-import { useI18n } from '@/lib/i18n'
+import { Mail } from 'lucide-react'
+import {
+  BeaconsIcon,
+  BrandLogo,
+  GithubIcon,
+  GlobeIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  XIcon,
+} from '@/components/icons/brand-icons'
+import { useI18n, type Dictionary } from '@/lib/i18n'
 import { CONTACT_EMAIL, SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 
 const FOOTER_SOCIAL = [
-  { href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
-  { href: SITE_URL, labelKey: 'webLabel' as const },
-  { href: 'https://github.com/ejeoxlac', label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/ejeoxlac/', label: 'LinkedIn' },
-  { href: 'https://x.com/ejeoxlac', label: 'X' },
-  { href: 'https://www.instagram.com/ejeoxlac/', label: 'Instagram' },
-  { href: 'https://beacons.ai/ejeoxlac', label: 'Beacons' },
+  {
+    href: `mailto:${CONTACT_EMAIL}`,
+    Icon: Mail,
+    aria: (t: Dictionary) => t.contact.emailAria,
+  },
+  {
+    href: SITE_URL,
+    Icon: GlobeIcon,
+    aria: (t: Dictionary) => t.contact.webAria,
+  },
+  {
+    href: 'https://github.com/ejeoxlac',
+    Icon: GithubIcon,
+    aria: (t: Dictionary) => t.contact.githubAria,
+  },
+  {
+    href: 'https://www.linkedin.com/in/ejeoxlac/',
+    Icon: LinkedinIcon,
+    aria: (t: Dictionary) => t.contact.linkedinAria,
+  },
+  {
+    href: 'https://x.com/ejeoxlac',
+    Icon: XIcon,
+    aria: (t: Dictionary) => t.footer.xAria,
+  },
+  {
+    href: 'https://www.instagram.com/ejeoxlac/',
+    Icon: InstagramIcon,
+    aria: (t: Dictionary) => t.footer.instagramAria,
+  },
+  {
+    href: 'https://beacons.ai/ejeoxlac',
+    Icon: BeaconsIcon,
+    aria: (t: Dictionary) => t.contact.beaconsAria,
+  },
 ] as const
 
 export default function Footer() {
@@ -25,10 +62,8 @@ export default function Footer() {
           <BrandLogo size={28} className={styles.footerLogo} />
           Ejeoxlac
         </span>
-        <p className={styles.footerText}>
-          © {new Date().getFullYear()} Bill Anthony Niño Riera. {t.footer.rights}
-        </p>
-        <div className={styles.footerLinks}>
+
+        <nav className={styles.footerLinks} aria-label={t.footer.socialAria}>
           {FOOTER_SOCIAL.map((link) => {
             const isMailto = link.href.startsWith('mailto:')
             return (
@@ -36,15 +71,21 @@ export default function Footer() {
                 key={link.href}
                 href={link.href}
                 className={styles.footerLink}
+                aria-label={link.aria(t)}
                 {...(isMailto
                   ? {}
                   : { target: '_blank', rel: 'noopener noreferrer' })}
               >
-                {'labelKey' in link ? t.contact[link.labelKey] : link.label}
+                <link.Icon size={18} strokeWidth={1.75} />
               </a>
             )
           })}
-        </div>
+        </nav>
+
+        <p className={styles.footerText}>
+          <span>© {new Date().getFullYear()} Bill Anthony Niño Riera.</span>
+          <span>{t.footer.rights}</span>
+        </p>
       </div>
     </footer>
   )

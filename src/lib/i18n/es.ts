@@ -227,5 +227,8 @@ export const es: Dictionary = {
   },
   footer: {
     rights: 'Todos los derechos reservados.',
+    socialAria: 'Redes y contacto',
+    xAria: 'X de Bill Anthony',
+    instagramAria: 'Instagram de Bill Anthony',
   },
 }
