@@ -11,12 +11,12 @@ import {
   XIcon,
 } from '@/components/icons/brand-icons'
 import { useI18n, type Dictionary } from '@/lib/i18n'
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/portfolio'
+import { SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 
 const FOOTER_SOCIAL = [
   {
-    href: `mailto:${CONTACT_EMAIL}`,
+    kind: 'email' as const,
     Icon: Mail,
     aria: (t: Dictionary) => t.contact.emailAria,
   },
@@ -65,11 +65,15 @@ export default function Footer() {
 
         <nav className={styles.footerLinks} aria-label={t.footer.socialAria}>
           {FOOTER_SOCIAL.map((link) => {
-            const isMailto = link.href.startsWith('mailto:')
+            const href =
+              'kind' in link
+                ? `mailto:${t.contact.email}`
+                : link.href
+            const isMailto = href.startsWith('mailto:')
             return (
               <a
-                key={link.href}
-                href={link.href}
+                key={href}
+                href={href}
                 className={styles.footerLink}
                 aria-label={link.aria(t)}
                 {...(isMailto

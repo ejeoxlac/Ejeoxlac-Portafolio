@@ -219,6 +219,7 @@ export const en: Dictionary = {
     beaconsAria: 'Bill Anthony’s Beacons — all my links',
     extraLabel: 'Other sites',
     emailLabel: 'Email',
+    email: 'contact@ejeoxlac.com',
     emailAria: 'Send email to contact@ejeoxlac.com',
     webLabel: 'Secondary web',
     webAria: 'Secondary website ejeoxlac.com',

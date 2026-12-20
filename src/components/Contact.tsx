@@ -8,7 +8,7 @@ import {
   LinkedinIcon,
 } from '@/components/icons/brand-icons'
 import { useI18n } from '@/lib/i18n'
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/portfolio'
+import { SITE_URL } from '@/lib/portfolio'
 import styles from '@/styles/portfolio.module.css'
 import Section from './Section'
 
@@ -61,7 +61,7 @@ export default function Contact() {
 
             <div className={styles.contactMain}>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`mailto:${t.contact.email}`}
               className={styles.contactEmail}
               aria-label={t.contact.emailAria}
             >
@@ -74,7 +74,7 @@ export default function Contact() {
                     {t.contact.emailLabel}
                   </span>
                   <span className={styles.contactEmailAddress}>
-                    {CONTACT_EMAIL}
+                    {t.contact.email}
                   </span>
                 </span>
               </div>

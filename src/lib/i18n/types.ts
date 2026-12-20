@@ -155,6 +155,7 @@ export type Dictionary = {
     beaconsAria: string
     extraLabel: string
     emailLabel: string
+    email: string
     emailAria: string
     webLabel: string
     webAria: string
