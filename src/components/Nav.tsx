@@ -123,7 +123,7 @@ export default function Nav() {
           onClick={() => handleNavClick('inicio')}
         >
           <BrandLogo size={36} className={styles.navLogoMark} />
-          <span>Ejeoxlac</span>
+          <span className={styles.navLogoName}>Ejeoxlac</span>
         </button>
 
         <div className={styles.navLinks}>

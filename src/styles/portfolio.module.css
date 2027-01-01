@@ -64,9 +64,14 @@
   display: block;
   width: 36px;
   height: 36px;
+  color: var(--nav-fg);
 }
 
-.navLogoBtn:hover {
+.navLogoName {
+  transition: color 0.2s ease;
+}
+
+.navLogoBtn:hover .navLogoName {
   color: var(--accent-text);
 }
 
