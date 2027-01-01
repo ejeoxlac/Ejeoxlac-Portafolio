@@ -107,6 +107,12 @@ export const es: Dictionary = {
         desc: 'Sitio personal con blog y directorio de recursos sobre tecnología, con estilo Technical Noir. Incluye tutoriales, notas, RSS y fichas de herramientas.',
         tag: 'Publicado',
       },
+      '10': {
+        full: 'Editor global de zonas de trabajo',
+        role: 'Desarrollador principal',
+        desc: 'Editor de mapas público y abierto para crear, editar y dividir zonas de trabajo en cualquier parte del mundo, con importación y exportación GeoJSON. Corre por completo en el navegador, sin backend ni cuentas, con mapas base de OpenFreeMap e interfaz en inglés, español y portugués.',
+        tag: 'En desarrollo activo',
+      },
       '08': {
         full: 'Visor de mapas GeoJSON por país',
         role: 'Desarrollador principal',

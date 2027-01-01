@@ -107,6 +107,12 @@ export const en: Dictionary = {
         desc: 'Personal site with a technology blog and resource directory, in a Technical Noir style. Includes tutorials, notes, RSS, and tool profiles.',
         tag: 'Published',
       },
+      '10': {
+        full: 'Global work-zone map editor',
+        role: 'Lead developer',
+        desc: 'A public, open map editor for creating, editing, and splitting work zones anywhere in the world, with GeoJSON import and export. It runs entirely in the browser, with no backend or accounts, using OpenFreeMap basemaps and an English, Spanish, and Portuguese UI.',
+        tag: 'Active development',
+      },
       '08': {
         full: 'GeoJSON map viewer by country',
         role: 'Lead developer',

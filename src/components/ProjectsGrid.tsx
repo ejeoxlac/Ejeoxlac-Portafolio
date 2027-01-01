@@ -11,6 +11,7 @@ import {
   FileText,
   Globe,
   GraduationCap,
+  LandPlot,
   Layers,
   Lock,
   Map,
@@ -27,6 +28,7 @@ import styles from '@/styles/portfolio.module.css'
 
 const PROJECT_ICONS: Record<string, LucideIcon> = {
   Ejeoxlac: Globe,
+  GeoZone: LandPlot,
   WorldGeoJSON: Earth,
   VenGeoJSON: Layers,
   'UPTZ Web': GraduationCap,
