@@ -1864,10 +1864,10 @@
 
 .contactEmailAddress {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: clamp(0.875rem, 2.8vw + 0.45rem, 1.125rem);
   font-weight: 600;
   color: var(--text);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -1906,6 +1906,8 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .contactCardIcon {
@@ -2069,6 +2071,25 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 479px) {
+  .contactEmail {
+    padding: 1.2rem 1.1rem;
+  }
+
+  .contactEmail .contactCardLeft {
+    gap: 0.75rem;
+  }
+
+  .contactEmailIcon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .contactEmailArrow {
+    display: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .heroName { font-size: clamp(2.5rem, 12vw, 3rem); }
   .aboutGrid,
