@@ -261,16 +261,16 @@ export type Project = {
 /** Placeholder neutro (gradiente + nombre) hasta tener capturas reales. */
 function projectPlaceholder(name: string, from: string, to: string): string {
   const svg = `
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
   <defs>
     <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${from}"/>
       <stop offset="100%" stop-color="${to}"/>
     </linearGradient>
   </defs>
-  <rect width="900" height="600" fill="url(#g)"/>
-  <text x="450" y="310" text-anchor="middle" fill="rgba(255,255,255,0.92)"
-    font-family="ui-sans-serif, system-ui, sans-serif" font-size="42" font-weight="600">${name}</text>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <text x="800" y="470" text-anchor="middle" fill="rgba(255,255,255,0.92)"
+    font-family="ui-sans-serif, system-ui, sans-serif" font-size="56" font-weight="600">${name}</text>
 </svg>`.trim()
 
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
@@ -453,7 +453,7 @@ export const PROJECTS: Project[] = [
     tech: ['Next.js', 'React', 'Leaflet', 'React-Leaflet'],
     tag: 'Publicado',
     year: '2025',
-    image: 'https://raw.githubusercontent.com/ejeoxlac/MIC/main/Docs/Preview/mic.png',
+    image: '/images/projects/mic.png',
     category: 'web',
     repoStatus: 'public',
     repoUrl: 'https://github.com/ejeoxlac/MIC',
